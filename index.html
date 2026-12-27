@@ -6,15 +6,15 @@ body{max-width:1100px;background:#10151e}header{gap:8px}h1{margin-right:auto;fon
 <header><h1>◒ Quick Mixing Kit</h1><label class="file">開く<input hidden type=file id=openProject accept=".hroom"></label><button id=store>プロジェクト保存</button><button id=export class=mint disabled>WAV ↓</button></header>
 <div id="msg" role="status">① 伴奏を開く　② ヘッドホンをつける　③ 録音して歌う</div>
 <section><div class="row"><label class="file">＋ 伴奏を開く<input id="file" hidden type="file" accept="audio/*,.aif,.aiff,.wav,.mp3"></label><span id="title">AIFF / WAV / MP3 をドロップ</span><span id="clock"></span></div>
-<div id="keys"></div><input type="range" id="seek" step=".001" value="0" max="0"><div class="row"><button id="play">▶ 試聴</button><button id="rec">● 録音</button><button id="back">−3秒</button><button id="mic">マイク確認</button><meter id="meter" max="70"></meter><strong id="pitch">—</strong><span id="hz"></span><label>キー <select id="transpose"></select></label><button id=home>原キー</button><b id=current></b></div>
-<div class=row id=tools><button id=undo>↶ 戻す</button><button id=redo>↷ やり直す</button><button id=up>音域 ↑</button><button id=down>↓</button><label>拡大 <input type=range id=zoom min=60 max=700 value=180></label><button id=erase>消しゴム</button><b id=key></b><small id=stats></small></div>
+<div id="keys"></div><input type="range" id="seek" step=".001" value="0" max="0"><div class="row"><button id="play">▶ プレビュー</button><button id="rec">● 録音</button><button id="back">−3秒</button><button id="mic">マイク確認</button><meter id="meter" max="70"></meter><strong id="pitch">—</strong><span id="hz"></span><label>キー <select id="transpose"></select></label><button id=home>原キー</button><b id=current></b></div>
+<b id=progress role=status></b><div class=row id=tools><button id=undo>↶ 戻す</button><button id=redo>↷ やり直す</button><button id=up>音域 ↑</button><button id=down>↓</button><label>拡大 <input type=range id=zoom min=60 max=700 value=180></label><button id=erase>消しゴム</button><b id=key></b><small id=stats></small></div>
 <canvas id=roll width=1600 height=520></canvas>
 <p>上の帯を左右にドラッグしてテイクを移動。下の鍵盤で目標の高さを横になぞると指定、消しゴムで自動に戻す。クリックで移動。</p>
 <small>橙の点は元の音程、緑は補正後、紫は手動指定。重なった部分は移動したテイクを優先。</small></section>
 <details><summary>録音設定・部分録り直し</summary>
 <div class="row" style="margin-top:12px"><button id="a">A 始点</button><button id="b">B 終点</button><button id="ab">A〜B 録り直し</button><button id="loop">反復</button></div><p id="range"></p>
 <div class="row"><label>録音速度 <select id="speed"><option value="1">1.0×</option><option value=".85">0.85×</option><option value=".75">0.75×</option><option value=".6">0.6×</option><option value=".5">0.5×</option></select></label><label>録音位置補正 <input type="number" id="lag" value="0" min="-500" max="750"> ms</label><label class="file">歌声ファイルを追加<input hidden type="file" id="voice" accept="audio/*,.aif,.aiff"></label></div>
-<div class="row"><label><input type="checkbox" id="autoLag"> 歌声と伴奏から自動で位置合わせ</label><b id="result">録音後に推定</b><small id="device"></small></div><small id=takeinfo></small></details><details><summary>ピッチ・タイミング・音量</summary><div class="row"><strong>仕上げ</strong><label>ピッチ <input id="pitchAmt" type="range" value="65"><b></b></label><label>タイミング <input id="quant" type="range" value="35"><b></b></label><select id="grid"><option value="4">16分</option><option value="2">8分</option><option value="3">3連</option><option value="1">4分</option></select><button id="apply">再補正</button></div><div class="row"><label>声 <input type="range" id="v" min="-24" max="12" value="0"><b></b></label><label>伴奏 <input type="range" id="m" min="-40" max="6" value="-3"><b></b></label><label><input type="checkbox" id="solo"> 声だけ</label><button id="reset">自動バランスに戻す</button></div><p>設定変更時は元の録音から再計算します。声だけを選ぶと WAV も声だけになります。</p></details><details><summary>転調マップ・拍の設定</summary><p id="analysis">伴奏から自動推定。曖昧な音には弱く補正します。</p>
+<div class="row"><label><input type="checkbox" id="autoLag"> 歌声と伴奏から自動で位置合わせ</label><b id="result">録音後に推定</b><small id="device"></small></div><small id=takeinfo></small></details><details><summary>ミックス・マスタリング・音程</summary><div class="row"><strong>仕上げ</strong><label>ピッチ <input id="pitchAmt" type="range" value="65"><b></b></label><label>タイミング <input id="quant" type="range" value="35"><b></b></label><select id="grid"><option value="4">16分</option><option value="2">8分</option><option value="3">3連</option><option value="1">4分</option></select><button id="apply">再補正</button></div><div class="row"><label>声 <input type="range" id="v" min="-24" max="12" value="0"><b></b></label><label>伴奏 <input type="range" id="m" min="-40" max="6" value="-3"><b></b></label><label><input type="checkbox" id="solo"> 声だけ</label><button id="reset">自動バランスに戻す</button></div><div class=row><label>目標音量 <input type=range id=target min=-22 max=-10 value=-14><b></b></label><label>声の圧縮 <input type=range id=comp min=0 max=95 value=65><b></b></label></div><p>声量を自動で合わせ、ピークを −1.2 dBFS 以下に抑えます。試聴と保存は同じ WAV です。設定変更時は元の録音から再計算します。声だけを選ぶと WAV も声だけになります。</p></details><details><summary>転調マップ・拍の設定</summary><p id="analysis">伴奏から自動推定。曖昧な音には弱く補正します。</p>
 <div class="row"><select id="mode"></select><label>BPM <input type="number" min="35" max="300" step=".01" id="bpm" value="120"></label><label>拍の基準 <input id="phase" type="number" value="0" step="1"> ms</label><button id="beat">今を拍に</button></div>
 <div class="row"><button id="split">現在位置で区切る</button><button id="revert">推定に戻す</button><label>検出下限 <input id="gate" type="number" value="-49" min="-75" max="-20"> dB</label></div><div id="sections"></div></details>
 <small>Space 再生 / R 録音 / ⌘Z 戻す　｜　音声は端末内で処理。閉じる前に .hroom を保存してね。 <a href="NOTICE.txt">ライセンス</a></small>
@@ -299,12 +299,15 @@ function estimate(x,sr,gate){
 }
 let ctx,source,stream,an,buf,recorder,silent,bed,sections=[],path=[],auto,clips=[],past=[],future=[],record=false,blocks=[],raw=[],A=0,B=0,loop=false,begin=0,limit=0,tempo=1,busy=false,rendered,dirty=false,center=60,lastTime=0,peak=0
 const work=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}))
-function job(x,sr,opt){return new Promise((resolve,reject)=>{let w=new Worker(work);w.onmessage=e=>{w.terminate();e.data.error?reject(Error(e.data.error)):resolve(e.data)};w.onerror=e=>{w.terminate();reject(Error(e.message||'音声処理エラー'))};w.postMessage({x,sr,opt})})}
+let cancelTune
+function job(x,sr,opt,background=false){return new Promise((resolve,reject)=>{let w=new Worker(work);
+ if(background)cancelTune=()=>{w.terminate();reject(Error('superseded'))}
+ w.onmessage=e=>{w.terminate();e.data.error?reject(Error(e.data.error)):resolve(e.data)};w.onerror=e=>{w.terminate();reject(Error(e.message||'音声処理エラー'))};w.postMessage({x,sr,opt})})}
 const val=id=>Number($(id).value)
 async function init(){ctx??=new AudioContext({latencyHint:'interactive'});await ctx.resume()}
 async function read(f){let data=await f.arrayBuffer();if(/\.aif[fc]?$/i.test(f.name))data=await aiffToWave(data).arrayBuffer();return ctx.decodeAudioData(data)}
 function mono(b){let x=b.getChannelData(0).slice();if(b.numberOfChannels>1){let y=b.getChannelData(1);for(let i=0;i<x.length;i++)x[i]=(x[i]+y[i])*.5}return x}
-function lock(v){busy=v;for(let e of document.querySelectorAll('button,select,input'))e.disabled=v;$('export').disabled=v||record||!clips.length}
+function lock(v){busy=v;for(let e of document.querySelectorAll('button,select,input'))e.disabled=v||(record&&e.matches("select,input"));$('export').disabled=v||record||!rendered}
 async function run(fn){if(busy)return;lock(true);try{await fn()}catch(e){console.error(e);msg('処理できませんでした · '+e.message)}finally{lock(false)}}
 function options(){return Array.from({length:24},(_,k)=>'<option value="'+k+'">'+keyName(k)+'</option>').join('')}
 $('mode').innerHTML='<option value="-2">区間キーに追従</option><option value="-1">半音単位</option>'+options()
@@ -326,9 +329,10 @@ $('revert').onclick=restore;$('beat').onclick=()=>$('phase').value=Math.round(so
 async function load(f){if(!f||record||busy||dirty&&!confirm('編集内容を破棄しますか？'))return
  await run(async()=>{stop();await init();msg('伴奏の拍と転調を解析中…');let b=await read(f),off=new OfflineAudioContext(1,Math.ceil(b.duration*11025),11025),src=off.createBufferSource();src.buffer=b;src.connect(off.destination);src.start()
  let res=await job((await off.startRendering()).getChannelData(0),11025)
- original=b;currentKey=0;showKey();bed=b;auto=res;clips=[];past=[];future=[];A=B=0;loop=false;dirty=false;restore();$('analysis').textContent='推定 '+auto.bpm+' BPM · '+sections.length+' 区間。色帯で移動。短い転調や拍子の変化は手動で調整してね。'
- $('title').textContent=f.name;$('seek').max=b.duration;stem=null;rendered=null;setAudio(b);msg('準備完了。ヘッドホンをつけて録音ボタンを押してね。')})}
+ invalidate();original=b;currentKey=0;showKey();bed=b;auto=res;clips=[];past=[];future=[];A=B=0;loop=false;dirty=false;restore();$('analysis').textContent='推定 '+auto.bpm+' BPM · '+sections.length+' 区間。色帯で移動。短い転調や拍子の変化は手動で調整してね。'
+ $('title').textContent=f.name;$('seek').max=b.duration;rendered=null;setAudio(b);msg('準備完了。ヘッドホンをつけて録音ボタンを押してね。')})}
 function setAudio(b,t=0){
+ preview=false;playingFile=null
  if(song.src)URL.revokeObjectURL(song.src)
  song.src=URL.createObjectURL(wave(b));song.currentTime=t;song.preservesPitch=true
 }
@@ -339,50 +343,142 @@ function wave(b){
  for(let j=0;j<ch;j++){let x=b.getChannelData(j);for(let i=0;i<x.length;i++)h.setInt16(44+2*(i*ch+j),clamp(x[i],-1,1)*32767,true)}
  return new Blob([ab],{type:'audio/wav'})
 }
-let mixed,stem,route,gBed,gVoice
+let route,gBed
 function connect(){
  if(route)return
- route=ctx.createMediaElementSource(song);gBed=ctx.createGain();gBed.connect(ctx.destination);route.connect(gBed);gVoice=ctx.createGain();gVoice.connect(ctx.destination)
+ route=ctx.createMediaElementSource(song);gBed=ctx.createGain();gBed.connect(ctx.destination);route.connect(gBed)
 }
-function gains(){
- if(!gBed)return
- gBed.gain.value=$('solo').checked?0:10**(val('m')/20)
- gVoice.gain.value=10**(val('v')/20)
+function masterWorker(){
+ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+ function active(x){
+  let sum=0,n=0
+  for(let i=0;i<x.length;i+=2048){
+   let e=0
+   for(let j=i;j<Math.min(i+2048,x.length);j++)e+=x[j]*x[j]
+   if(e/2048>0.000025){sum+=e;n+=2048}
+  }
+  return Math.sqrt(sum/(n||1))
+ }
+ // K-weighted stereo energy in 400 ms windows, 75% overlap.
+ function loudness(ch,sr){
+  const hop=Math.round(sr*.1),blocks=new Float64Array(Math.ceil(ch[0].length/hop))
+  const k=Math.tan(Math.PI*1681.97445/sr),q=k/.70717524,h=10**(3.99984385/20),m=h**.49966677,d=1+q+k*k
+  const a=(h+m*q+k*k)/d,b=2*(k*k-h)/d,c=(h-m*q+k*k)/d,u=2*(k*k-1)/d,v=(1-q+k*k)/d
+  const w=Math.tan(Math.PI*38.13547/sr),z=w/.50032704,f=2*(w*w-1)/(1+z+w*w),g=(1-z+w*w)/(1+z+w*w)
+  for(const x of ch){
+   let p=0,r=0,s=0,t=0
+   for(let i=0;i<x.length;i++){
+    const y=a*x[i]+p;p=b*x[i]-u*y+r;r=c*x[i]-v*y
+    const l=y+s;s=-2*y-f*l+t;t=y-g*l
+    blocks[Math.floor(i/hop)]+=l*l
+   }
+  }
+  let frames=[]
+  for(let i=0;i+4<=ch[0].length/hop;i++)frames.push((blocks[i]+blocks[i+1]+blocks[i+2]+blocks[i+3])/(4*hop))
+  if(!frames.length)frames=[blocks.reduce((a,b)=>a+b,0)/ch[0].length]
+  const mean=threshold=>{let n=0,sum=0;for(const x of frames)if(x>threshold){sum+=x;n++}return sum/(n||1)}
+  const gate=10**((-70+.691)/10)
+  return -.691+10*Math.log10(mean(Math.max(gate,mean(gate)/10)))
+ }
+ onmessage=({data:{ch,takes,sr,voice,music,target,compression}})=>{
+  const n=ch[0].length,x=new Float32Array(n)
+  if(ch.length===1)ch.push(ch[0].slice())
+  for(const {t,e,origin,lag,result} of takes){
+   const start=Math.round(t*sr),end=Math.min(n,Math.round(e*sr)),from=Math.round((t-origin+lag)*sr)
+   for(let i=Math.max(0,start);i<end;i++)x[i]=(result[from+i-start]||0)*Math.min(1,(i-start)/180,(end-i)/180)
+  }
+  const ref=active(ch[0])||.12,gain=clamp(ref*.92/(active(x)||1),.1,60)
+  let env=0
+  for(let i=0;i<n;i++){
+   let y=x[i]*gain
+   env+=(Math.abs(y)-env)*(Math.abs(y)>env?.005:.00023)
+   x[i]=y*(env>.18?(.18/env)**compression:1)
+  }
+  const balance=voice*clamp(ref*.92/(active(x)||1),.2,5)
+  for(const a of ch)for(let i=0;i<n;i++)a[i]=a[i]*music+x[i]*balance
+  const before=loudness(ch,sr),boost=10**(clamp(Number.isFinite(before)?target-before:0,-60,18)/20)
+  // Stereo-linked gain with one block of lookahead and a slow release.
+  const step=Math.round(sr*.005),limits=new Float64Array(Math.ceil(n/step)),ceiling=10**(-1.2/20)
+  for(let i=0;i<n;i++){
+   let j=Math.floor(i/step);limits[j]=Math.max(limits[j],Math.abs(ch[0][i]),Math.abs(ch[1][i]))
+  }
+  let prev=boost,peak=0
+  for(let j=0;j<limits.length;j++){
+   let safe=Math.min(boost,ceiling/Math.max(limits[j],limits[j+1]||0,1e-12))
+   if(!j)prev=safe
+   let end=Math.min(safe,prev+(boost-prev)*.045)
+   for(let i=j*step;i<Math.min(n,(j+1)*step);i++){
+    const gain=prev+(end-prev)*(i-j*step)/step
+    for(let k=0;k<2;k++){ch[k][i]*=gain;peak=Math.max(peak,Math.abs(ch[k][i]))}
+   }
+   prev=end
+  }
+  const file=wave({numberOfChannels:2,length:n,sampleRate:sr,getChannelData:i=>ch[i]})
+  postMessage({file,level:loudness(ch,sr),peak:20*Math.log10(peak)})
+ }
 }
-function rms(x){
- let sum=0,count=0
- for(let i=0;i<x.length;i+=2048){let p=0;for(let j=i;j<Math.min(i+2048,x.length);j++)p+=x[j]*x[j]
- if(p>2048*.000025){sum+=p;count+=2048}}
- return Math.sqrt(sum/(count||1))
+const masterURL=URL.createObjectURL(new Blob(['const clamp='+clamp.toString()+'; ',wave.toString(),'\n(',masterWorker.toString(),')()'],{type:'text/javascript'}))
+let version=0,engine,timer,queued=false,preview=false,working=false
+function invalidate(){
+ version++;cancelTune?.();cancelTune=null;clearTimeout(timer);engine?.terminate();engine=null;rendered=null;working=false
+ $('export').disabled=true
+ $('progress').textContent=''
 }
 function mix(){
- let sr=ctx.sampleRate,v=new Float32Array(bed.length)
- for(let q of clips){
- let start=Math.round(q.t*sr),end=Math.min(v.length,Math.round(q.e*sr)),from=Math.round((q.t-q.origin+q.lag)*sr)
- for(let i=Math.max(0,start);i<end;i++)v[i]=(q.result[from+i-start]||0)*Math.min(1,(i-start)/180,(end-i)/180)
+ invalidate()
+ if(!clips.length){queued=false;if(preview)setAudio(bed,song.currentTime);return}
+ const id=version
+ working=true
+ $('progress').textContent='仕上げ中 · 編集できます'
+ timer=setTimeout(async()=>{
+ try{
+ for(const q of clips){
+  if(!q.pending)continue
+  const result=await processClip(q,currentKey,false,true)
+  if(version!==id)return
+  cancelTune=null;Object.assign(q,result,{pending:false})
  }
- const gain=clamp((rms(bed.getChannelData(0))||.12)*.92/(rms(v)||1),.1,24)
- stem=ctx.createBuffer(1,bed.length,sr);let y=stem.getChannelData(0),env=0
- for(let i=0;i<v.length;i++){let u=v[i]*gain;env+=(Math.abs(u)-env)*(Math.abs(u)>env?.005:.00023);y[i]=u*(env>.25?(.25/env)**.68:1)}
- dirty=true;gains()
+ engine=new Worker(masterURL)
+ engine.onerror=()=>fail()
+ engine.onmessage=({data})=>{
+  if(id!==version)return
+  engine.terminate();engine=null;working=false;rendered=data.file
+  $('export').disabled=busy||record
+  $('progress').textContent=($('solo').checked?'声のみ':'完成版')+' · '+(Number.isFinite(data.level)?data.level.toFixed(1)+' LUFS（推定） / ピーク '+data.peak.toFixed(1)+' dBFS':'無音')
+  if(queued&&!busy&&!record){queued=false;play()}
+ }
+ engine.postMessage({ch:Array.from({length:Math.min(2,bed.numberOfChannels)},(_,i)=>bed.getChannelData(i)),
+ takes:clips.map(({t,e,origin,lag,result})=>({t,e,origin,lag,result})),sr:ctx.sampleRate,
+ voice:10**(val('v')/20),music:$('solo').checked?0:10**(val('m')/20),target:val('target'),compression:val('comp')/100})
+ }catch(e){if(id===version){console.error(e);fail()}}
+ function fail(){if(id===version){invalidate();queued=false;$('progress').textContent='処理失敗 · 再補正で再試行してね'}}
+ },110)
 }
 function save(){
- stop();if(!bed||!stem)return
- const b=ctx.createBuffer(2,bed.length,ctx.sampleRate),y=stem.getChannelData(0);let peak=0
- for(let j=0;j<2;j++){let x=bed.getChannelData(j%bed.numberOfChannels),z=b.getChannelData(j)
- for(let i=0;i<x.length;i++){z[i]=x[i]*gBed.gain.value+y[i]*gVoice.gain.value;peak=Math.max(peak,Math.abs(z[i]))}}
- let g=.95/Math.max(.001,peak)
- for(let j=0;j<2;j++){let z=b.getChannelData(j);for(let i=0;i<z.length;i++)z[i]*=g}
- let a=document.createElement('a');a.href=URL.createObjectURL(wave(b));a.download='Mix-'+Date.now()+'.wav';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ if(!rendered||record||busy)return
+ const a=document.createElement('a');a.href=URL.createObjectURL(rendered);a.download='Mix-'+Date.now()+'.wav';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
-function halt(){if(mixed){mixed.stop();mixed=null}}
-function sync(){
- halt();if(record||!stem||song.paused||song.currentTime>=bed.duration)return
- mixed=ctx.createBufferSource();mixed.buffer=stem;mixed.connect(gVoice);mixed.start(0,song.currentTime)
+
+function stop(){queued=false;song.pause();$('play').textContent='▶ プレビュー'}
+function jump(t){if(!bed||record||busy)return;loop=loop&&t>=A&&t<=B;song.currentTime=clamp(t,0,bed.duration)}
+let playingFile=null
+async function play(){
+ if(!bed||busy)return
+ if(record)return finish()
+ if(!song.paused||queued)return stop()
+ await init();connect()
+ if(clips.length&&!rendered){
+  if(!working)mix()
+  queued=true;$('play').textContent='■ 完成待ち';return
+ }
+ if(rendered&&playingFile!==rendered){
+  const t=song.currentTime
+  URL.revokeObjectURL(song.src);song.src=URL.createObjectURL(rendered);song.currentTime=t;preview=true;playingFile=rendered
+ }
+ gBed.gain.value=1;song.playbackRate=1
+ if(loop&&(song.currentTime<A||song.currentTime>=B))song.currentTime=A
+ try{await song.play();if(!song.paused)$('play').textContent='Ⅱ 停止'}catch(e){if(e.name!=='AbortError')msg('もう一度試聴を押してね')}
 }
-function stop(){halt();song.pause();$('play').textContent='▶ 試聴'}
-function jump(t){if(!bed||record||busy)return;loop=loop&&t>=A&&t<=B;song.currentTime=clamp(t,0,bed.duration);sync()}
-async function play(){if(!bed||busy)return;if(record)return finish();if(!song.paused)return stop();await init();connect();gains();song.playbackRate=1;if(loop&&(song.currentTime<A||song.currentTime>=B))song.currentTime=A;await song.play();sync();$('play').textContent='Ⅱ 停止'}
 let currentKey=0,original,requestAuto=false
 const keyText=k=>k===0?'原キー':(k>0?'+':'')+k+' 半音'
 $('transpose').innerHTML=Array.from({length:25},(_,i)=>'<option value="'+(i-12)+'">'+keyText(i-12)+'</option>').join('')
@@ -407,7 +503,7 @@ async function shiftAll(k){
  cache.set(q.x,await processClip(q,k))
  out.push({...cache.get(q.x),t:q.t,e:q.e})
  }
- currentKey=k;bed=next;clips=out;setAudio(bed,t);if(clips.length)mix()
+ currentKey=k;bed=next;clips=out;setAudio(bed,t);dirty=true;mix()
  msg('伴奏と歌声を '+keyText(k)+' に統一しました。録音時の高さはテイクごとに保持します。')
  })
  showKey()
@@ -446,19 +542,19 @@ async function beginRec(ab=false){
  if(!bed)return msg('先に伴奏を選んでね')
  if(ab&&!B)return msg('先に A と B を設定してね')
  stop();await run(async()=>{
- await mic();connect();$('solo').checked=false;gains();loop=false
+ await mic();connect();if(preview)setAudio(bed,song.currentTime);gBed.gain.value=10**(Math.min(0,val('m'))/20);loop=false
  begin=ab?A:song.currentTime>=bed.duration-.01?0:song.currentTime;limit=ab?B:bed.duration
  tempo=val('speed');song.currentTime=begin;song.playbackRate=tempo;blocks=[];raw=[]
  takeMs=lagMs();await song.play();record=true;$('rec').textContent='■ 停止して仕上げ';msg('録音中 · タブを開いたまま歌ってね')
  })
 }
 function opt(q){return {start:q.origin,rate:q.rate,gate:val('gate'),pitch:val('pitchAmt')/100,quant:val('quant')/100,div:val('grid'),offset:val('phase')/1000,bpm:clamp(val('bpm'),35,300),fixed:val('mode'),path,sections}}
-async function processClip(q,key=currentKey,automatic=false){
- let data=await job(q.x,ctx.sampleRate,{...opt(q),edits:q.edits,origin:q.origin,prior:q.ms,sung:q.sung,shift:key-q.sung,autoLag:automatic,rhythm:automatic?auto.rhythm:[]})
+async function processClip(q,key=currentKey,automatic=false,background=false){
+ let data=await job(q.x,ctx.sampleRate,{...opt(q),edits:q.edits,origin:q.origin,prior:q.ms,sung:q.sung,shift:key-q.sung,autoLag:automatic,rhythm:automatic?auto.rhythm:[]},background)
  let ms=data.alignment?.ms??q.ms
- return {...q,...data,atKey:key,ms,lag:ms*q.rate/1000}
+ return {...q,...data,pending:false,atKey:key,ms,lag:ms*q.rate/1000}
 }
-function commit(next){past.push(clips);if(past.length>8)past.shift();future=[];clips=next;mix()}
+function commit(next){past.push(clips);if(past.length>8)past.shift();future=[];clips=next;dirty=true;mix()}
 async function insert(x,t,e,rate,ms=lagMs()){
  msg('音程と歌い出しを整えています…')
  const q=await processClip({t,e,origin:t,x,rate,ms,sung:currentKey},currentKey,$("autoLag").checked)
@@ -486,17 +582,11 @@ $('b').onclick=()=>{if(song.currentTime>A+.1)B=song.currentTime}
 $('loop').onclick=()=>{if(!B||record)return;loop=!loop;if(loop)jump(A)}
 $('back').onclick=()=>jump(song.currentTime-3);$('seek').oninput=e=>jump(+e.target.value)
 $('export').onclick=()=>{if(!record)save()}
-async function refresh(){
+function refresh(){
  if(record||busy||!bed)return
  dirty=true
  if(!clips.length)return
- stop()
- await run(async()=>{
- msg('元の録音から再計算中…')
- const out=[]
- for(const q of clips)out.push(await processClip(q))
- clips=out;mix();msg('補正を更新しました')
- })
+ stop();clips=clips.map(q=>({...q,pending:true}));mix()
 }
 $('apply').onclick=refresh
 document.addEventListener('change',e=>{
@@ -509,8 +599,8 @@ document.addEventListener('click',e=>{
  if(bed&&['a','b','reset'].includes(e.target.id))dirty=true
 })
 function packProject(){
- const ids='pitchAmt quant grid gate mode phase bpm v m solo speed lag autoLag'.split(' ')
- const settings=Object.fromEntries(ids.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]))
+ const ids='pitchAmt quant grid gate mode phase bpm v m solo speed lag autoLag target comp'.split(' ')
+ const settings=Object.fromEntries(ids.filter(id=>$(id)).map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]))
  const data=Array.from({length:original.numberOfChannels},(_,i)=>original.getChannelData(i))
  const takes=clips.map(({x,t,e,origin,rate,ms,sung,edits})=>{
  let id=data.indexOf(x);if(id<0)id=data.push(x)-1
@@ -566,8 +656,8 @@ async function openSession(f){
  }
  original=b;bed=next;currentKey=h.currentKey;auto=res;path=res.path;sections=h.sections
  clips=out;past=[];future=[];A=h.A;B=h.B;loop=false;center=h.center
- for(const id of 'pitchAmt quant grid gate mode phase bpm v m solo speed lag autoLag'.split(' ')){
- const el=$(id);if(el.type==='checkbox')el.checked=h.settings[id];else el.value=h.settings[id];el.oninput?.()
+ for(const id of 'pitchAmt quant grid gate mode phase bpm v m solo speed lag autoLag target comp'.split(' ')){
+ const el=$(id);if(el.type==='checkbox')el.checked=h.settings[id];else el.value=h.settings[id]??el.defaultValue;el.oninput?.()
  }
  $('title').textContent=h.title;$('seek').max=b.duration;$('analysis').textContent='推定 '+res.bpm+' BPM'
  showKey();map();setAudio(b,h.time);connect();mix();dirty=false;msg('プロジェクトを復元しました')
@@ -575,21 +665,31 @@ async function openSession(f){
 }
 $('openProject').onchange=e=>{openSession(e.target.files[0]);e.target.value=''}
 ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f?.name.endsWith('.hroom'))openSession(f);else load(f)}
-async function undo(src,dst){if(!src.length||record||busy)return;stop();await run(async()=>{
- let state=src.at(-1),out=[]
- for(let q of state)out.push(await processClip(q))
- src.pop();dst.push(clips);clips=out;mix();if(clips.length)displayLag(clips.at(-1));msg('テイクを復元しました')
-})}
+function undo(src,dst){
+ if(!src.length||record||busy)return
+ stop();dst.push(clips);clips=src.pop().map(q=>({...q,pending:true}));dirty=true;mix()
+}
 $('undo').onclick=()=>undo(past,future);$('redo').onclick=()=>undo(future,past)
-for(let id of ['pitchAmt','quant','v','m']){let s=$(id);s.oninput=()=>{s.nextElementSibling.textContent=s.value+(['v','m'].includes(id)?' dB':'%');gains()};s.oninput()}
-$('solo').onchange=gains;$('reset').onclick=()=>{$('v').value=0;$('m').value=-3;$('solo').checked=false;$('v').oninput();$('m').oninput()}
+function remix(){
+ if(!bed||busy||record||!clips.length)return
+ const resume=!song.paused||queued
+ stop();dirty=true;mix()
+ if(resume&&clips.length){queued=true;$('play').textContent='■ 完成待ち'}
+}
+for(const id of ['pitchAmt','quant','v','m','target','comp']){
+ const s=$(id)
+ s.oninput=()=>{s.nextElementSibling.textContent=s.value+(id==='target'?' LUFS':['v','m'].includes(id)?' dB':'%');if(!['pitchAmt','quant'].includes(id))remix()}
+ s.oninput()
+}
+$('solo').onchange=remix
+$('reset').onclick=()=>{$('solo').checked=false;for(const id of ['v','m','target','comp']){$(id).value=$(id).defaultValue;$(id).oninput()}}
 song.onended=()=>{if(record)finish();else if(loop){jump(A);play()}else stop()}
 window.onkeydown=e=>{if(e.repeat||busy||['SELECT','INPUT'].includes(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();play()}else if(e.code==='KeyR'&&!e.metaKey&&!e.ctrlKey)$('rec').click();else if((e.metaKey||e.ctrlKey)&&e.code==='KeyZ'){e.preventDefault();$('undo').click()}}
 onbeforeunload=e=>{if(record||dirty||tail){e.preventDefault();e.returnValue=''}}
 onpagehide=micOff
 const cv=$('roll'),c=cv.getContext('2d')
 
-document.addEventListener('change',e=>{if(record&&e.target===$('transpose')){showKey();e.stopImmediatePropagation()}},true)
+document.addEventListener('change',e=>{if(record){showKey();e.stopImmediatePropagation()}},true)
 document.addEventListener('click',e=>{if(record&&e.target.closest('button,label,select,input')&&!['rec','play','mic'].includes(e.target.id)){e.preventDefault();e.stopImmediatePropagation()}},true)
 function draw(){
  requestAnimationFrame(draw);sample()
@@ -659,6 +759,7 @@ cv.onpointermove=e=>{
 cv.onpointercancel=()=>drag=null
 cv.onpointerup=e=>{
  if(!drag)return
+ if(busy||record||!clips.includes(drag.q)){drag=null;return}
  const {q,start,note,move,delta}=drag;drag=null
  if(Math.abs(delta)*val('zoom')<4)return jump(start)
  const next={...q}
@@ -671,12 +772,10 @@ cv.onpointerup=e=>{
  }
  if(!count)return msg('検出された声の上をなぞってね')
  }
- run(async()=>{
- msg('元の録音から再計算中…')
- const result=await processClip(next)
- commit(move?[...clips.filter(a=>a!==q),result]:clips.map(a=>a===q?result:a))
+ next.pending=true
+ next.marks=q.marks.map(([s,p,r,i,manual])=>move?[s+delta,p,r,i,manual]:[s,p,Number.isFinite(next.edits[i])?next.edits[i]+currentKey-q.sung:manual?p+currentKey-q.sung:r,i,Number.isFinite(next.edits[i])])
+ commit(move?[...clips.filter(a=>a!==q),next]:clips.map(a=>a===q?next:a))
  msg(move?'移動しました · '+Math.round(delta*1000)+' ms':'音程を更新しました')
- })
 }
 
 draw()
