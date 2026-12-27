@@ -3,7 +3,8 @@
 *{box-sizing:border-box}body{margin:0 auto;padding:26px 20px;background:#101723;color:#e7edf8;font:14px system-ui;max-width:980px}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:26px;letter-spacing:-1px;margin:8px 0}section,details{border:1px solid #354052;background:#1b2535;margin:14px 0;padding:16px;border-radius:16px}button,select,input[type=number],.file{padding:10px 13px;background:#304057;color:inherit;border:none;font:inherit;font-weight:600;border-radius:9px;cursor:pointer}button:hover,.file:hover{filter:brightness(1.2)}button:disabled{opacity:.45;cursor:default}.mint,.on{color:#113832;background:#77e4c2}#rec{background:#fd94a4;color:#37131e}#pitch{font:bold 28px monospace;color:#80e8d1}input{accent-color:#75dfc7;vertical-align:middle;max-width:122px}small,p{color:#a9bcd2;line-height:1.7}b{color:#7ce0c9}#msg{color:#ffc994;min-height:22px}canvas{width:100%;height:160px;display:block;background:#101824;border-radius:8px;cursor:crosshair}#seek{width:100%;max-width:none;margin:14px 0}#clock{margin-left:auto;font:16px monospace}summary{cursor:pointer}input[type=number]{width:84px}label{white-space:nowrap}#sections{max-height:164px;overflow:auto}#sections select{padding:5px}#sections div{padding:5px;border-bottom:1px solid #344253}#sections .active{background:#294157}#title{overflow-wrap:anywhere}#keys{display:flex;gap:2px;height:16px;margin-top:12px}#keys span{min-width:2px;cursor:pointer;border-radius:3px}#keys .active{outline:2px solid white}#mic.on{background:#fac3a0}a{color:#84dacc}meter{width:112px}.row+.row{margin-top:12px}
 body{max-width:1100px;background:#10151e}header{gap:8px}h1{margin-right:auto;font-size:22px}summary{font-weight:bold}details{padding:12px 16px}summary+*{margin-top:14px}#roll{height:348px;touch-action:none}#msg{margin-top:12px;color:#91e6ce}#keys{height:6px}#range{margin:4px}#current{display:none}#title{max-width:48%;font-weight:bold}small{display:block}#pitch{font-size:18px}#seek{margin:10px 0}p{margin:8px 0}button,.file,select{padding:8px 12px}#rec{min-width:100px}#tools{margin:14px 0 8px}#zoom{width:85px}
 </style>
-<header><h1>◒ Quick Mixing Kit</h1><label class="file">開く<input hidden type=file id=openProject accept=".hroom"></label><button id=store>プロジェクト保存</button><button id=export class=mint disabled>WAV ↓</button></header>
+<header><h1>◒ Quick Mixing Kit</h1><label class="file">開く<input hidden type=file id=openProject accept=".hroom"></label><button id=store>エクスポート .hroom</button><button id=export class=mint disabled>WAV ↓</button></header>
+<div class=row style="margin:10px 0"><small id=localStatus role=status>このブラウザに自動保存</small><select id=projects aria-label="保存済みプロジェクト" style="max-width:min(340px,85vw)"></select><button id=resumeLocal>再開</button><button id=removeLocal>削除</button></div>
 <div id="msg" role="status">① 伴奏を開く　② ヘッドホンをつける　③ 録音して歌う</div>
 <section><div class="row"><label class="file">＋ 伴奏を開く<input id="file" hidden type="file" accept="audio/*,.aif,.aiff,.wav,.mp3"></label><span id="title">AIFF / WAV / MP3 をドロップ</span><span id="clock"></span></div>
 <div id="keys"></div><input type="range" id="seek" step=".001" value="0" max="0"><div class="row"><button id="play">▶ プレビュー</button><button id="rec">● 録音</button><button id="back">−3秒</button><button id="mic">マイク確認</button><meter id="meter" max="70"></meter><strong id="pitch">—</strong><span id="hz"></span><label>キー <select id="transpose"></select></label><button id=home>原キー</button><b id=current></b></div>
@@ -17,7 +18,7 @@ body{max-width:1100px;background:#10151e}header{gap:8px}h1{margin-right:auto;fon
 <div class="row"><label><input type="checkbox" id="autoLag"> 歌声と伴奏から自動で位置合わせ</label><b id="result">録音後に推定</b><small id="device"></small></div><small id=takeinfo></small></details><details><summary>ミックス・マスタリング・音程</summary><div class="row"><strong>仕上げ</strong><label>ピッチ <input id="pitchAmt" type="range" value="65"><b></b></label><label>タイミング <input id="quant" type="range" value="35"><b></b></label><select id="grid"><option value="4">16分</option><option value="2">8分</option><option value="3">3連</option><option value="1">4分</option></select><button id="apply">再補正</button></div><div class="row"><label>声 <input type="range" id="v" min="-24" max="12" value="0"><b></b></label><label>伴奏 <input type="range" id="m" min="-40" max="6" value="-3"><b></b></label><label><input type="checkbox" id="solo"> 声だけ</label><button id="reset">自動バランスに戻す</button></div><div class=row><label>目標音量 <input type=range id=target min=-22 max=-10 value=-14><b></b></label><label>声の圧縮 <input type=range id=comp min=0 max=95 value=65><b></b></label></div><p>声量を自動で合わせ、ピークを −1.2 dBFS 以下に抑えます。試聴と保存は同じ WAV です。設定変更時は元の録音から再計算します。声だけを選ぶと WAV も声だけになります。</p></details><details><summary>転調マップ・拍の設定</summary><p id="analysis">伴奏から自動推定。曖昧な音には弱く補正します。</p>
 <div class="row"><select id="mode"></select><label>BPM <input type="number" min="35" max="300" step=".01" id="bpm" value="120"></label><label>拍の基準 <input id="phase" type="number" value="0" step="1"> ms</label><button id="beat">今を拍に</button></div>
 <div class="row"><button id="split">現在位置で区切る</button><button id="revert">推定に戻す</button><label>検出下限 <input id="gate" type="number" value="-49" min="-75" max="-20"> dB</label></div><div id="sections"></div></details>
-<small>Space 再生 / R 録音 / ⌘Z 戻す　｜　音声は端末内で処理。閉じる前に .hroom を保存してね。 <a href="NOTICE.txt">ライセンス</a></small>
+<small>Space 再生 / R 録音 / ⌘Z 戻す　｜　音声は端末内で処理。録音停止後に自動保存。サイトデータを消すと失われるため、大切な録音は .hroom でも保存してね。 <a href="NOTICE.txt">ライセンス</a></small>
 <details><summary>旧版から録音を移す</summary><p>旧版のタブが開いている場合だけ使えます。下のコードは元音声と設定を端末に保存します。内容を確認して旧版の開発者コンソールで実行し、保存した .hroom をこちらで開いてください。</p><textarea id="migration" readonly style="width:100%;height:130px"></textarea></details><script id="worker" type="text/plain">
 var SignalsmithStretch = (() => {
   var _scriptName = typeof document != 'undefined' ? document.currentScript?.src : undefined;
@@ -326,11 +327,11 @@ function map(){
 function restore(){if(!auto)return;sections=structuredClone(auto.sections);path=auto.path;$('bpm').value=auto.bpm;$('phase').value=Math.round(auto.offset*1000);$('mode').value=-2;map()}
 $('split').onclick=()=>{let t=song.currentTime;if(!bed||sections.some(s=>Math.abs(s.t-t)<.1))return;sections.push({t,k:sections.filter(s=>s.t<t).at(-1).k,manual:true});sections.sort((a,b)=>a.t-b.t);map()}
 $('revert').onclick=restore;$('beat').onclick=()=>$('phase').value=Math.round(song.currentTime*1000)
-async function load(f){if(!f||record||busy||dirty&&!confirm('編集内容を破棄しますか？'))return
+async function load(f){if(!f||record||busy||!await switchOK())return
  await run(async()=>{stop();await init();msg('伴奏の拍と転調を解析中…');let b=await read(f),off=new OfflineAudioContext(1,Math.ceil(b.duration*11025),11025),src=off.createBufferSource();src.buffer=b;src.connect(off.destination);src.start()
  let res=await job((await off.startRendering()).getChannelData(0),11025)
  invalidate();original=b;currentKey=0;showKey();bed=b;auto=res;clips=[];past=[];future=[];A=B=0;loop=false;dirty=false;restore();$('analysis').textContent='推定 '+auto.bpm+' BPM · '+sections.length+' 区間。色帯で移動。短い転調や拍子の変化は手動で調整してね。'
- $('title').textContent=f.name;$('seek').max=b.duration;rendered=null;setAudio(b);msg('準備完了。ヘッドホンをつけて録音ボタンを押してね。')})}
+ $('title').textContent=f.name;$('seek').max=b.duration;rendered=null;setAudio(b);newLocal();msg('準備完了。ヘッドホンをつけて録音ボタンを押してね。')})}
 function setAudio(b,t=0){
  preview=false;playingFile=null
  if(song.src)URL.revokeObjectURL(song.src)
@@ -503,7 +504,7 @@ async function shiftAll(k){
  cache.set(q.x,await processClip(q,k))
  out.push({...cache.get(q.x),t:q.t,e:q.e})
  }
- currentKey=k;bed=next;clips=out;setAudio(bed,t);dirty=true;mix()
+ currentKey=k;bed=next;clips=out;setAudio(bed,t);changed();mix()
  msg('伴奏と歌声を '+keyText(k)+' に統一しました。録音時の高さはテイクごとに保持します。')
  })
  showKey()
@@ -554,7 +555,7 @@ async function processClip(q,key=currentKey,automatic=false,background=false){
  let ms=data.alignment?.ms??q.ms
  return {...q,...data,pending:false,atKey:key,ms,lag:ms*q.rate/1000}
 }
-function commit(next){past.push(clips);if(past.length>8)past.shift();future=[];clips=next;dirty=true;mix()}
+function commit(next){past.push(clips);if(past.length>8)past.shift();future=[];clips=next;changed();mix()}
 async function insert(x,t,e,rate,ms=lagMs()){
  msg('音程と歌い出しを整えています…')
  const q=await processClip({t,e,origin:t,x,rate,ms,sung:currentKey},currentKey,$("autoLag").checked)
@@ -584,7 +585,7 @@ $('back').onclick=()=>jump(song.currentTime-3);$('seek').oninput=e=>jump(+e.targ
 $('export').onclick=()=>{if(!record)save()}
 function refresh(){
  if(record||busy||!bed)return
- dirty=true
+ changed()
  if(!clips.length)return
  stop();clips=clips.map(q=>({...q,pending:true}));mix()
 }
@@ -592,13 +593,13 @@ $('apply').onclick=refresh
 document.addEventListener('change',e=>{
  if(!bed||record||busy)return
  if(e.target.closest('#sections')||['pitchAmt','quant','grid','gate','mode','phase','bpm'].includes(e.target.id))refresh()
- if(['v','m','solo','speed','lag','autoLag'].includes(e.target.id))dirty=true
+ if(['v','m','solo','speed','lag','autoLag'].includes(e.target.id))changed()
 })
 document.addEventListener('click',e=>{
  if(['split','beat','revert'].includes(e.target.id)||e.target.textContent==='統合')refresh()
- if(bed&&['a','b','reset'].includes(e.target.id))dirty=true
+ if(bed&&['a','b','reset'].includes(e.target.id))changed()
 })
-function packProject(){
+function packProject(snapshot=false){
  const ids='pitchAmt quant grid gate mode phase bpm v m solo speed lag autoLag target comp'.split(' ')
  const settings=Object.fromEntries(ids.filter(id=>$(id)).map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]))
  const data=Array.from({length:original.numberOfChannels},(_,i)=>original.getChannelData(i))
@@ -607,6 +608,7 @@ function packProject(){
  return {id,t,e,origin,rate,ms,sung,edits}
  })
  const meta={version:1,sr:ctx.sampleRate,count:original.numberOfChannels,lengths:data.map(a=>a.length),takes,settings,sections,A,B,currentKey,time:song.currentTime,center,title:$('title').textContent}
+ if(snapshot)return {meta,data}
  const json=new TextEncoder().encode(JSON.stringify(meta))
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([new Uint32Array([json.length]),json,...data]))
@@ -615,11 +617,13 @@ function packProject(){
 $('migration').value='('+packProject.toString()+')()'
 $('store').onclick=()=>{
  if(!bed||record||busy)return msg('先に伴奏を開いてね')
- packProject();dirty=false;msg('保存を開始しました。ダウンロード完了を確認してね。')
+ packProject();if(localFailure)dirty=false;msg('保存を開始しました。ダウンロード完了を確認してね。')
 }
 async function openSession(f){
- if(!f||busy||record||dirty&&!confirm('今の編集を閉じて開きますか？'))return
- await run(async()=>{
+ if(!f||!await switchOK())return
+ await run(()=>restoreFile(f))
+}
+async function restoreFile(f,row){
  stop();await init();msg('プロジェクトを読み込み中…')
  const read=async(a,b)=>f.slice(a,b).arrayBuffer()
  const size=new DataView(await read(0,4)).getUint32(0,true)
@@ -660,20 +664,20 @@ async function openSession(f){
  const el=$(id);if(el.type==='checkbox')el.checked=h.settings[id];else el.value=h.settings[id]??el.defaultValue;el.oninput?.()
  }
  $('title').textContent=h.title;$('seek').max=b.duration;$('analysis').textContent='推定 '+res.bpm+' BPM'
- showKey();map();setAudio(b,h.time);connect();mix();dirty=false;msg('プロジェクトを復元しました')
- })
+ showKey();map();setAudio(b,h.time);connect();mix();newLocal(row,data);msg('プロジェクトを復元しました')
 }
 $('openProject').onchange=e=>{openSession(e.target.files[0]);e.target.value=''}
 ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f?.name.endsWith('.hroom'))openSession(f);else load(f)}
 function undo(src,dst){
  if(!src.length||record||busy)return
- stop();dst.push(clips);clips=src.pop().map(q=>({...q,pending:true}));dirty=true;mix()
+ stop();dst.push(clips);clips=src.pop().map(q=>({...q,pending:true}));changed();mix()
 }
 $('undo').onclick=()=>undo(past,future);$('redo').onclick=()=>undo(future,past)
 function remix(){
- if(!bed||busy||record||!clips.length)return
+ if(!bed||busy||record)return
+ if(!clips.length){changed();return}
  const resume=!song.paused||queued
- stop();dirty=true;mix()
+ stop();changed();mix()
  if(resume&&clips.length){queued=true;$('play').textContent='■ 完成待ち'}
 }
 for(const id of ['pitchAmt','quant','v','m','target','comp']){
@@ -685,7 +689,127 @@ $('solo').onchange=remix
 $('reset').onclick=()=>{$('solo').checked=false;for(const id of ['v','m','target','comp']){$(id).value=$(id).defaultValue;$(id).oninput()}}
 song.onended=()=>{if(record)finish();else if(loop){jump(A);play()}else stop()}
 window.onkeydown=e=>{if(e.repeat||busy||['SELECT','INPUT'].includes(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();play()}else if(e.code==='KeyR'&&!e.metaKey&&!e.ctrlKey)$('rec').click();else if((e.metaKey||e.ctrlKey)&&e.code==='KeyZ'){e.preventDefault();$('undo').click()}}
-onbeforeunload=e=>{if(record||dirty||tail){e.preventDefault();e.returnValue=''}}
+// One transaction commits the timeline and any new immutable source audio.
+let db,session,saveTimer,revision=0,saving=false,localFailure=false
+const localStatus=text=>$('localStatus').textContent=text
+function transaction(mode,fn){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(['projects','audio'],mode)
+  let result,reason
+  tx.oncomplete=()=>resolve(result)
+  tx.onabort=()=>reject(reason||tx.error||Error('保存が中断されました'))
+  try{fn(tx.objectStore('projects'),tx.objectStore('audio'),value=>result=value,error=>{reason=error;tx.abort()})}
+  catch(e){reason=e;tx.abort()}
+ })
+}
+async function listProjects(){
+ const rows=await transaction('readonly',(p,a,done)=>{const r=p.getAll();r.onsuccess=()=>done(r.result)})
+ const list=$('projects'),prev=list.value
+ list.replaceChildren()
+ for(const row of rows.sort((a,b)=>b.date-a.date)){
+  list.add(new Option(row.meta.title+' · '+new Date(row.date).toLocaleString('ja-JP'),row.id))
+ }
+ if(!rows.length)list.add(new Option('保存したプロジェクトなし',''))
+ if(rows.some(r=>r.id===session?.id))list.value=session.id;else if(rows.some(r=>r.id===prev))list.value=prev
+ if(!bed&&rows.length)localStatus('前回の続きは「再開」から')
+}
+function startLocal(){
+ try{
+ const req=indexedDB.open('quick-mixing-kit-local',1)
+ req.onupgradeneeded=()=>{req.result.createObjectStore('projects',{keyPath:'id'});req.result.createObjectStore('audio')}
+ req.onerror=req.onblocked=()=>localStatus('自動保存を利用できません · .hroom をエクスポートしてね')
+ req.onsuccess=()=>{db=req.result;listProjects().catch(()=>localStatus('保存一覧を取得できません'));if(dirty)flush()}
+ }catch{localStatus('自動保存を利用できません · .hroom をエクスポートしてね')}
+}
+function newLocal(row,data){
+ session={id:row?.id||crypto.randomUUID(),stamp:row?.stamp,keys:row?.keys||[],sources:new WeakMap()}
+ if(row){
+  for(let i=0;i<row.keys.length;i++)session.sources.set(i<row.meta.count?original.getChannelData(i):data[i],row.keys[i])
+  dirty=false;localFailure=false;localStatus('保存済み · このブラウザ')
+  if(row.meta.sr!==ctx.sampleRate){session.sources=new WeakMap();changed()}
+ }else changed()
+}
+function changed(){
+ if(!session)return
+ dirty=true;revision++;clearTimeout(saveTimer)
+ if(!db){localFailure=true;localStatus('自動保存できません · .hroom で保存してね');return}
+ localStatus('自動保存中…');saveTimer=setTimeout(flush,180)
+}
+async function flush(){
+ if(!db||!dirty||saving||!session)return
+ clearTimeout(saveTimer)
+ const current=session,rev=revision
+ saving=true
+ try{
+  const {meta,data}=packProject(true)
+  const keys=data.map(x=>current.sources.get(x)||crypto.randomUUID()),stamp=crypto.randomUUID()
+  const row={id:current.id,date:Date.now(),stamp,keys,meta}
+  await transaction('readwrite',(p,a,done,abort)=>{
+   const check=p.get(row.id)
+   check.onsuccess=()=>{
+    if(check.result?.stamp!==current.stamp)return abort(Error('他のタブで変更済み'))
+    try{
+     keys.forEach((key,i)=>{if(!current.keys.includes(key))a.put(new Blob([data[i]]),key)})
+     for(const key of current.keys)if(!keys.includes(key))a.delete(key)
+     p.put(row)
+    }catch(e){abort(e)}
+   }
+  })
+  current.keys=keys;current.stamp=stamp
+  data.forEach((x,i)=>current.sources.set(x,keys[i]))
+  if(session===current&&rev===revision){
+   dirty=false;localFailure=false;localStatus('自動保存済み · '+new Date().toLocaleTimeString('ja-JP'))
+   listProjects().catch(()=>{})
+  }
+ }catch(e){
+  if(session===current){
+   localFailure=true;localStatus('保存失敗 · '+(e.name==='QuotaExceededError'?'空き容量不足':e.message)+' · .hroom をエクスポートしてね')
+  }
+ }finally{saving=false;if(dirty&&rev!==revision)flush()}
+}
+async function switchOK(){
+ if(record||busy||tail)return false
+ if(dirty){clearTimeout(saveTimer);while(saving)await wait(25);if(dirty)await flush()}
+ return !dirty||confirm('未保存の編集が消えます。切り替えますか？')
+}
+$('resumeLocal').onclick=async()=>{
+ const id=$('projects').value
+ if(!id||!db||!await switchOK())return
+ await run(async()=>{
+  const {row,parts}=await transaction('readonly',(p,a,done,abort)=>{
+   const r=p.get(id)
+   r.onsuccess=()=>{
+    const row=r.result
+    if(!row)return abort(Error('保存が見つかりません'))
+    const parts=[]
+    row.keys.forEach((key,i)=>{const req=a.get(key);req.onsuccess=()=>{parts[i]=req.result}})
+    done({row,parts})
+   }
+  })
+  if(parts.some((b,i)=>!b||b.size!==row.meta.lengths[i]*4))throw Error('音声データが不足しています')
+  const json=new TextEncoder().encode(JSON.stringify(row.meta))
+  await restoreFile(new Blob([new Uint32Array([json.length]),json,...parts]),row)
+ })
+}
+$('removeLocal').onclick=async()=>{
+ const id=$('projects').value
+ if(!db||busy||record||!id||!confirm('「'+$('projects').selectedOptions[0].text+'」のブラウザ保存を削除しますか？'))return
+ if(id===session?.id){clearTimeout(saveTimer);while(saving)await wait(25)}
+ try{
+ await transaction('readwrite',(p,a)=>{
+  const r=p.get(id);r.onsuccess=()=>{for(const key of r.result?.keys||[])a.delete(key);p.delete(id)}
+ })
+ if(id===session?.id){
+  session={id:crypto.randomUUID(),keys:[],sources:new WeakMap()};dirty=true
+  localStatus('削除済み · 次の編集から新規保存')
+ }
+ await listProjects()
+ }catch{localStatus('削除できませんでした')}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
+startLocal()
+
+onbeforeunload=e=>{if(record||dirty||tail||busy){e.preventDefault();e.returnValue=''}}
 onpagehide=micOff
 const cv=$('roll'),c=cv.getContext('2d')
 
